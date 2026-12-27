@@ -56,7 +56,7 @@ exit_policy:
   fail_on: [error]
 ```
 
-See [the configuration reference](docs/configuration.md) for the complete implemented surface.
+See [the configuration reference](docs/configuration.md) for the complete implemented surface. If a link target exists but the check reports it missing, try the [scan scope examples](docs/reference-scope.md).
 
 ## Outputs
 
@@ -87,7 +87,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-The test corpus is neutral and lives entirely under `tests/fixtures/`. See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing new checks.
+The test corpus is neutral and lives entirely under `tests/fixtures/`. See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing new checks. To test a non-editable installation, follow the [wheel and source distribution checks](docs/distribution.md).
 
 ## Status
 

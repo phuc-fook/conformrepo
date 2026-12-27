@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.metadata
 import json
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -207,8 +208,11 @@ class SchemaIsolationTests(unittest.TestCase):
 
 class CleanInstallContractTests(unittest.TestCase):
     def test_clean_install_import(self) -> None:
-        self.assertEqual("0.1.0", conformrepo.__version__)
-        self.assertEqual("0.1.0", importlib.metadata.version("conformrepo"))
+        project = Path(__file__).resolve().parents[1] / "pyproject.toml"
+        with project.open("rb") as stream:
+            expected = tomllib.load(stream)["project"]["version"]
+        self.assertEqual(expected, conformrepo.__version__)
+        self.assertEqual(expected, importlib.metadata.version("conformrepo"))
 
     def test_cli_entry_point_resolves(self) -> None:
         entries = [entry for entry in importlib.metadata.entry_points(group="console_scripts") if entry.name == "conformrepo"]
