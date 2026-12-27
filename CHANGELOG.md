@@ -1,8 +1,10 @@
 # Changelog
 
-This project is pre-1.0 and has not published a release.
+This project is pre-1.0. See the [compatibility policy](docs/compatibility.md).
 
 ## Unreleased
+
+- Document compatibility expectations for the CLI, configuration, reports and supported Python versions.
 
 ## 0.1.0 - 2026-08-30
 

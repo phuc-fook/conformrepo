@@ -91,4 +91,4 @@ The test corpus is neutral and lives entirely under `tests/fixtures/`. See [CONT
 
 ## Status
 
-ConformRepo is alpha and pre-1.0. Interfaces may change while the initial public release and compatibility policy are established.
+ConformRepo is pre-1.0. See the [compatibility policy](docs/compatibility.md) for patch and minor release expectations and the [changelog](CHANGELOG.md) for upgrade notes.
