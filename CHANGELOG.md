@@ -1,8 +1,14 @@
 # Changelog
 
-This project is pre-1.0 and has not published a release.
+This project is pre-1.0. See the [compatibility policy](docs/compatibility.md).
 
 ## Unreleased
+
+- Document compatibility expectations for the CLI, configuration, reports and supported Python versions.
+- Include the Quickstart, documentation and test corpus in the source distribution.
+- Verify the installed CLI and test suite against both wheel and source installs.
+- Require setuptools 77.0.3 or newer at build time for the existing license metadata.
+- Document and test how exclusions and suffixes affect Markdown link targets.
 
 ## 0.1.0 - 2026-08-30
 
