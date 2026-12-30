@@ -89,6 +89,25 @@ python -m unittest discover -s tests -v
 
 The test corpus is neutral and lives entirely under `tests/fixtures/`. See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing new checks. To test a non-editable installation, follow the [wheel and source distribution checks](docs/distribution.md).
 
+### Repository self-audit
+
+After the Quickstart install, run this from the root of a clean checkout:
+
+```console
+conformrepo check --config self-audit.yaml
+```
+
+The [policy](self-audit.yaml) checks required paths and local inline links
+from this README and Markdown files under `docs/`. It expects exit 0 and
+an empty findings list. Markdown, Python and YAML files can be link targets,
+including the regression test linked from the scan scope guide. Required
+paths such as `LICENSE` are checked separately. For an unexpected missing
+target, check [suffixes and exclusions](docs/reference-scope.md) first.
+
+The advisory CI job prints JSON or diagnostics in the step log and the
+exit code in the job summary. Review findings on exit 1 and investigate
+configuration or tool failures on exits 2 or 3. The audit does not gate merges.
+
 ## Status
 
 ConformRepo is pre-1.0. See the [compatibility policy](docs/compatibility.md) for patch and minor release expectations and the [changelog](CHANGELOG.md) for upgrade notes.
