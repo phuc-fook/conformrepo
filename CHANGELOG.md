@@ -2,7 +2,7 @@
 
 This project is pre-1.0. See the [compatibility policy](docs/compatibility.md).
 
-## Unreleased
+## 0.1.1
 
 - Document compatibility expectations for the CLI, configuration, reports and supported Python versions.
 - Include the Quickstart, documentation and test corpus in the source distribution.
