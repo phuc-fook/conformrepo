@@ -1,0 +1,30 @@
+configuration_version: "0.1"
+repository:
+  root: .
+  include_roots: ["."]
+  exclude_roots: [.git, .venv, venv, build, dist, tests/fixtures]
+  suffixes: [.md, .py, .yaml]
+required_paths:
+  - README.md
+  - LICENSE
+  - SECURITY.md
+  - CONTRIBUTING.md
+  - CHANGELOG.md
+  - docs/configuration.md
+  - docs/compatibility.md
+  - docs/distribution.md
+  - examples/device-spec/conformrepo.yaml
+reference_bindings:
+  - id: readme
+    select: README.md
+    extractor: markdown-link
+    relative_mode: by-syntax
+  - id: documentation
+    select: "docs/*.md"
+    extractor: markdown-link
+    relative_mode: by-syntax
+report:
+  destination: stdout
+  format: json
+exit_policy:
+  fail_on: [error]
